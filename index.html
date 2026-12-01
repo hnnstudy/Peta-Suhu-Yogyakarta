@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Suhu Yogyakarta</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🌡️ Peta Suhu Yogyakarta <small>Jun–Nov 2026</small></h1>
+  <div class="controls">
+    <label>Periode <select id="month"></select></label>
+    <label>Ukuran
+      <select id="metric">
+        <option value="mean">Rata-rata</option>
+        <option value="max">Maksimum</option>
+        <option value="min">Minimum</option>
+      </select>
+    </label>
+  </div>
+</header>
+<main>
+  <section class="left">
+    <div id="map"></div>
+    <div class="card"><h3>Pola suhu per jam (rata-rata tiap bulan)</h3><div id="heat"></div></div>
+    <div class="card"><h3>Suhu harian</h3><div id="bars"></div><div id="barinfo" class="small">Arahkan kursor ke batang untuk melihat tanggal.</div></div>
+  </section>
+  <aside>
+    <div class="card"><h3>Legenda (°C)</h3><div id="legend"></div></div>
+    <div class="card" id="stats"></div>
+    <div class="card small">
+      Data: <b>data_cuaca_Yogyakarta_Juni-Nov.csv</b> (Open-Meteo, suhu 2 m per jam, titik -7.768, 110.392, elevasi 110 m).
+      Zona waktu di file: Asia/Singapore (UTC+8), 1 jam lebih awal dari WIB.
+      Peta memakai satu titik data, jadi lingkaran menunjukkan area sekitar titik itu, bukan variasi antar kecamatan.
+    </div>
+  </aside>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
